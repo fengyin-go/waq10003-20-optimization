@@ -253,3 +253,226 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* ===== 全站仪扇区筛选与西台棱镜复测工作区 ===== */
+.sector-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 15px 0 0;
+}
+.sector-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: #163e32;
+  align-self: center;
+  white-space: nowrap;
+}
+.sector-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.sector-input {
+  width: 130px;
+  font: inherit;
+  border: 1px solid #9eafa4;
+  border-radius: 6px;
+  padding: 8px;
+}
+.sector-dash { font-size: 18px; font-weight: 700; color: #50665e; padding-bottom: 8px; }
+.sector-hint { flex-basis: 100%; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.sector-summary {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+  padding: 8px 12px;
+  background: #eef6ec;
+  border: 1px solid #c4dcc0;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #23503a;
+  word-break: break-all;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 10px 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.row-actions .verify-link { color: #8a5a12; font-weight: 600; }
+.row-actions .recheck-link { color: #175849; font-weight: 600; }
+
+.recheck-workspace {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 14px 0;
+  scroll-margin-top: 12px;
+}
+.rw-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.rw-head h3 { margin: 0 0 4px; font-size: 18px; color: #163e32; }
+.rw-head p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 900px; }
+.rw-empty {
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px dashed #9eafa4;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  background: #f8faf7;
+}
+.rw-empty code, .rw-numbers strong, .rw-code { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+.rw-case-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+.rw-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: #f6f8f5;
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  min-height: 36px;
+}
+.rw-tab.active { background: #173c32; border-color: #173c32; color: #fff; }
+.rw-tab-no { font-weight: 700; }
+.rw-tab-reg { font-family: "IBM Plex Mono", monospace; font-size: 12px; opacity: .85; }
+.rw-badge, .rw-status-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  background: #e6ede7;
+  color: #344e40;
+  white-space: nowrap;
+}
+.rw-badge[data-status="formal-done"], .rw-status-badge[data-status="formal-done"] { background: #dce9cc; color: #163e32; font-weight: 700; }
+.rw-badge[data-status="east-ready"], .rw-status-badge[data-status="east-ready"] { background: #d7e8ff; color: #144a8f; }
+.rw-badge[data-status="waiting-east"], .rw-status-badge[data-status="waiting-east"] { background: #fdf0d9; color: #8a5a12; }
+.rw-card { border-top: 2px solid #708c70; padding-top: 14px; }
+.rw-case-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.rw-case-title h4 { margin: 0 0 6px; font-size: 16px; color: #192e27; }
+.rw-numbers { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.8; }
+.rw-sep { margin: 0 4px; }
+.rw-status-badge { font-size: 13px; padding: 4px 14px; }
+.rw-faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+.rw-face {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fbfcfb;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.rw-west { border-left: 4px solid #175849; }
+.rw-east { border-left: 4px solid #1f6feb; }
+.rw-foreign { border-left: 4px solid #b42318; background: #fdf7f6; }
+.rw-face h5 { margin: 0; font-size: 13px; color: #344e40; }
+.rw-code { margin: 0; font-size: 15px; font-weight: 700; color: #192e27; word-break: break-all; }
+.rw-kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 4px 0; font-size: 12.5px; }
+.rw-kv dt { color: var(--muted); }
+.rw-kv dd { margin: 0; font-family: "IBM Plex Mono", monospace; word-break: break-all; }
+.rw-missing { margin: 4px 0; font-size: 12.5px; color: var(--muted); }
+.rw-mini { min-height: 32px; padding: 4px 12px; font-size: 12.5px; align-self: flex-start; }
+.rw-warn-tag {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 11px;
+  font-family: inherit;
+  background: #fde3df;
+  color: #b42318;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.rw-foreign-item { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; }
+.rw-guard { margin: 6px 0 0; font-size: 12px; color: #b42318; line-height: 1.6; }
+.rw-decision { background: #f6f8f5; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.rw-decision-title { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; color: #192e27; }
+.rw-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.rw-actions .btn { min-height: 40px; }
+.rw-action-hint { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.rw-message { margin: 10px 0 0; padding: 8px 12px; border-radius: 6px; font-size: 13px; line-height: 1.6; }
+.rw-message.is-ok { background: #e6f4ea; color: #1d5c38; border: 1px solid #bfe0c8; }
+.rw-message.is-error { background: #fdeceb; color: #9b1c12; border: 1px solid #f3c2bd; }
+.rw-ledger-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.rw-timeline { border-top: 1px solid var(--border); padding-top: 10px; }
+.rw-timeline h5 { margin: 0 0 8px; font-size: 13.5px; color: #344e40; }
+.rw-event-list { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow-y: auto; }
+.rw-event { display: grid; grid-template-columns: 150px 1fr; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #e2e8e4; font-size: 12.5px; line-height: 1.6; }
+.rw-event-at { color: var(--muted); font-family: "IBM Plex Mono", monospace; white-space: nowrap; }
+.rw-event-text { color: #192e27; }
+
+/* 原读数核对弹窗 */
+.verify-modal { width: min(640px, 100%); }
+.verify-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.verify-head h3 { margin: 0 0 6px; font-size: 18px; }
+.verify-sub { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.verify-x { font-size: 18px; padding: 0 4px; min-height: auto; }
+.verify-grid {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 6px 12px;
+  margin: 16px 0;
+  font-size: 13.5px;
+}
+.verify-grid dt { color: var(--muted); }
+.verify-grid dd { margin: 0; word-break: break-all; }
+.verify-key-values { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0 12px; }
+.verify-key-item {
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #f6f8f5;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.verify-key-label { font-size: 12px; color: var(--muted); }
+.verify-key-item strong { font-family: "IBM Plex Mono", monospace; font-size: 18px; color: #173c32; }
+.verify-face-hint {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  background: #eef6ec;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: #23503a;
+  line-height: 1.7;
+}
+.verify-actions { justify-content: flex-end; }
+
+@media (max-width: 900px) {
+  .rw-faces { grid-template-columns: 1fr; }
+  .rw-event { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* 原有历史复测台账兼容区 */
+.rw-history { margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.rw-history h5 { margin: 0 0 8px; font-size: 13.5px; color: #344e40; }
+.rw-history-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rw-history-item {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  background: #f8faf7;
+}
+.rw-history-no { font-family: "IBM Plex Mono", monospace; font-weight: 700; color: #173c32; }
+.rw-history-title { color: #192e27; word-break: break-all; }
+@media (max-width: 900px) {
+  .rw-history-item { grid-template-columns: 1fr; gap: 4px; }
+}

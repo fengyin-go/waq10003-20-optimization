@@ -6,6 +6,13 @@ import { domainFor } from '@/domain'
 // 会写进数据的「往回走」动作：命中就把这条记录标成异常态，看板上能一眼看出来。
 const NEGATIVE_ACTIONS = ['撤回', '撤销', '作废', '拒绝', '驳回', '停用', '忽略', '下线', '回滚']
 
+/** 领域模块可选的自定义筛选（如全站仪读数的跨零度扇区）。 */
+interface FilterableDomain {
+  validate(values: Record<string, string>): string[]
+  actionTarget(action: string): string | undefined
+  filterRows?: (rows: EntryRow[], filters: Record<string, string>) => EntryRow[]
+}
+
 export function moduleMeta(key: string): ModuleMeta {
   const meta = MODULE_BY_KEY.get(key)
   if (!meta) {
@@ -24,8 +31,21 @@ export function filterRows(rows: EntryRow[], filters: Record<string, string>): E
   )
 }
 
+/** 按模块领域规则筛选；tsreading 的水平角支持扇区表达式与数值归一。 */
+export function filterModuleRows(
+  key: string,
+  rows: EntryRow[],
+  filters: Record<string, string>,
+): EntryRow[] {
+  const domain = domainFor(key) as unknown as FilterableDomain
+  if (typeof domain.filterRows === 'function') {
+    return domain.filterRows(rows, filters)
+  }
+  return filterRows(rows, filters)
+}
+
 export function listEntries(key: string, filters: Record<string, string> = {}): PageResult {
-  const matched = filterRows(listRows(key), filters)
+  const matched = filterModuleRows(key, listRows(key), filters)
   return { items: matched, total: matched.length, page: 1, size: matched.length }
 }
 
@@ -97,7 +117,7 @@ export function exportEntries(
   const meta = moduleMeta(key)
   const header = ['id', ...meta.fields, 'status']
   const lines = [header.map(csvCell).join(',')]
-  for (const row of filterRows(listRows(key), filters)) {
+  for (const row of filterModuleRows(key, listRows(key), filters)) {
     lines.push([row.id, ...meta.fields.map((field) => row[field] ?? ''), row.status].map(csvCell).join(','))
   }
   return { filename: `${meta.key}.csv`, content: `\uFEFF${lines.join('\n')}` }
